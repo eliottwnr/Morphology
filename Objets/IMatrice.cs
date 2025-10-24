@@ -3,8 +3,8 @@ namespace Objets {
         public uint getNLignes();
         public uint getNColonnes();
 
-        public bool setValue(uint i, uint j, uint valeur);
-        public double getValue(uint i, uint j);
+        public bool setValeur(uint i, uint j, double valeur);
+        public double getValeur(uint i, uint j);
     }
 }
 
