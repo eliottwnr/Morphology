@@ -14,11 +14,11 @@ namespace Objets {
         }
 
         public uint getNLignes(){
-            return 0;
+            return this.nLignesImage;
         }
 
         public uint getNColonnes(){
-            return 0; 
+            return this.nColonnesImage; 
         }
 
         public bool setValeur(uint i, uint j, double valeur){
