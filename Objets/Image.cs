@@ -21,12 +21,29 @@ namespace Objets {
             return this.nColonnesImage; 
         }
 
+        private bool inImage(uint i, uint j){
+            return (i < this.nLignesImage && j < this.nColonnesImage);
+        }
+
         public bool setValeur(uint i, uint j, double valeur){
-            return true;
+            bool ajoute = false;
+
+            if (inImage(i, j)){
+                this.image[i,j] = valeur;
+                ajoute = true;
+            }
+
+            return ajoute;
         }
 
         public double getValeur(uint i, uint j){
-            return 0;
+            double valeur = -1; 
+
+            if (inImage(i, j)){
+                valeur = this.image[i,j];
+            }
+
+            return valeur;
         }
 
         private void construire(){
