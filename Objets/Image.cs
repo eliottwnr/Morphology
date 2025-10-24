@@ -47,6 +47,25 @@ namespace Objets {
         }
 
         private void construire(){
+            uint i, j; 
+
+            uint paddingHorizontal = (this.nLignesImage - this.nLignesCadre) / 2; 
+            uint paddingVertical = (this.nColonnesImage - this.nColonnesCadre) / 2; 
+
+            uint milieu = 2; 
+            uint milieuHorizontal = this.nLignesImage / 2;
+            uint milieuVertical = this.nColonnesImage / 2; 
+
+            for (i = 0; i < this.nLignesImage; i++){
+                for (j = 0; j < this.nColonnesImage; j++){
+                    if (i >= paddingHorizontal && i < (this.nLignesImage - paddingHorizontal) && j >= paddingVertical && j < (this.nColonnesImage - paddingVertical) && !(i >= (milieuHorizontal - milieu) && i < (milieuHorizontal + milieu) && j >= (milieuVertical - milieu) && j < (milieuVertical + milieu))){
+                        this.image[i,j] = 1; 
+                    }
+                    else {
+                        this.image[i,j] = 0; 
+                    }
+                }
+            }
         }
     }
 }
