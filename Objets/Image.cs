@@ -11,6 +11,7 @@ namespace Objets {
             this.nLignesCadre = lc; 
 
             this.image = new double[this.nLignesImage,this.nColonnesImage];
+            construire();
         }
 
         public uint getNLignes(){
