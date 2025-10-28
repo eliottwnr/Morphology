@@ -1,7 +1,7 @@
-namespace Objets {
+namespace Objets.Noyau {
     public class Noyau : IMatrice {
-        private uint nLignes, nColonnes;
-        private double[,] noyau;
+        protected uint nLignes, nColonnes;
+        protected double[,] noyau;
 
         public Noyau(uint l, uint c){
             this.nLignes = l; 
