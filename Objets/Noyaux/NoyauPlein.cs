@@ -1,4 +1,4 @@
-namespace Objets.Noyau {
+namespace Objets.Noyaux {
     public class NoyauPlein : Noyau {
         public NoyauPlein(uint l, uint c) : base(l, c){
             remplir();

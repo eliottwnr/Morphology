@@ -1,4 +1,4 @@
-namespace Objets.Noyau {
+namespace Objets.Noyaux {
     public class Noyau : IMatrice {
         protected uint nLignes, nColonnes;
         protected double[,] noyau;
