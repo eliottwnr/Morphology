@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Morphologie")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+e7a9f1ebe6a0bab0ac4e7395ce8e57c9741f12eb")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+07d75d67716f1943ef6e065798674ea87b06882e")]
 [assembly: System.Reflection.AssemblyProductAttribute("Morphologie")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Morphologie")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
