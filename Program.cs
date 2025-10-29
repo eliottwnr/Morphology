@@ -17,6 +17,10 @@ class Program {
         Image imgFloue = Calculs.FlouMoyen.appliquer(img, noyau);
         afficheur.afficher(imgFloue);
 
+        Console.WriteLine("Image Dilatée : ");
+        Image imgDilatee = Calculs.Dilatation.appliquer(img, noyauC);
+        afficheur.afficher(imgDilatee);
+
 //        Console.WriteLine("Noyau plein: ");
 //        afficheur.afficher(noyau);
 //
