@@ -2,7 +2,7 @@ using Objets;
 
 namespace Calculs {
     public class FlouMoyen : ICalcul {
-        public static Objets.Image appliquer(Image img, Objets.Noyaux.Noyau noyau){
+        public static Image appliquer(Image img, Objets.Noyaux.Noyau noyau){
             uint nLignesImg = img.getNLignes();
             uint nColonnesImg = img.getNColonnes();
 
