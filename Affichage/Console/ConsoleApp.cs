@@ -1,22 +1,23 @@
 using Objets;
 
-namespace Affichage {
+namespace Affichage.Console {
     public class ConsoleApp : IAffichage {
+        private string format;
+
         public ConsoleApp(){
+            this.format = "0.00";
         }
 
-        public void afficher(IMatrice img){
+        public void ecrire(IMatrice img){
             uint i, j; 
             uint nLignes = img.getNLignes();
             uint nColonnes = img.getNColonnes();
 
-            string format = "0.00";
-
             for (i = 0; i < nLignes; i++){
                 for (j = 0; j < nColonnes - 1; j++){
-                    Console.Write($"{img.getValeur(i, j).ToString(format)}  ");
+                    System.Console.Write($"{img.getValeur(i, j).ToString(this.format)}  ");
                 }
-                Console.WriteLine(img.getValeur(i, nColonnes - 1).ToString(format));
+                System.Console.WriteLine(img.getValeur(i, nColonnes - 1).ToString(this.format));
             }
         }
     }

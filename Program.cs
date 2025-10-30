@@ -1,5 +1,4 @@
-﻿using Affichage;
-using Objets;
+﻿using Objets;
 
 class Program {
     public static void Main(){
@@ -8,18 +7,18 @@ class Program {
         Objets.Noyaux.NoyauPlein noyau = new Objets.Noyaux.NoyauPlein(3, 3);
         Objets.Noyaux.NoyauCroix noyauC = new Objets.Noyaux.NoyauCroix(5, 5);
 
-        ConsoleApp afficheur = new ConsoleApp();
+        Affichage.Console.ConsoleApp afficheur = new Affichage.Console.ConsoleApp();
 
         Console.WriteLine("Image : ");
-        afficheur.afficher(img);
+        afficheur.ecrire(img);
 
         Console.WriteLine("Image Floue : ");
         Image imgFloue = Calculs.FlouMoyen.appliquer(img, noyau);
-        afficheur.afficher(imgFloue);
+        afficheur.ecrire(imgFloue);
 
         Console.WriteLine("Image Dilatée : ");
         Image imgDilatee = Calculs.Dilatation.appliquer(img, noyauC);
-        afficheur.afficher(imgDilatee);
+        afficheur.ecrire(imgDilatee);
 
 //        Console.WriteLine("Noyau plein: ");
 //        afficheur.afficher(noyau);
