@@ -1,14 +1,16 @@
 namespace Objets {
     public class Image : IMatrice {
-        private uint nLignesImage, nColonnesImage, nLignesCadre, nColonnesCadre;
+        private uint nLignesImage, nColonnesImage, nLignesCadre, nColonnesCadre, tailleMilieu;
         private double[,] image; 
 
-        public Image(uint ci, uint li, uint cc, uint lc){
+        public Image(uint li, uint ci, uint lc, uint cc, uint m){
             this.nColonnesImage = ci; 
             this.nLignesImage = li; 
 
             this.nColonnesCadre = cc;
             this.nLignesCadre = lc; 
+
+            this.tailleMilieu = m;
 
             this.image = new double[this.nLignesImage,this.nColonnesImage];
             construire();
@@ -20,6 +22,10 @@ namespace Objets {
 
         public uint getNColonnes(){
             return this.nColonnesImage; 
+        }
+
+        public uint getTailleMilieu(){
+            return this.tailleMilieu;
         }
 
         private bool inImage(uint i, uint j){
@@ -53,7 +59,7 @@ namespace Objets {
             uint paddingHorizontal = (this.nLignesImage - this.nLignesCadre) / 2; 
             uint paddingVertical = (this.nColonnesImage - this.nColonnesCadre) / 2; 
 
-            uint milieu = 2; 
+            uint milieu = this.tailleMilieu / 2; 
             uint milieuHorizontal = this.nLignesImage / 2;
             uint milieuVertical = this.nColonnesImage / 2; 
 

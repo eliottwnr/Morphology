@@ -6,7 +6,7 @@ namespace Calculs {
             uint nLignesImg = img.getNLignes();
             uint nColonnesImg = img.getNColonnes();
 
-            Image imgDilatee = new Image(nLignesImg, nColonnesImg, 0, 0); // Nouvelle image de mêmes dimensions que img initialisée avec que des 0
+            Image imgDilatee = new Image(nLignesImg, nColonnesImg, 0, 0, img.getTailleMilieu()); // Nouvelle image de mêmes dimensions que img initialisée avec que des 0
 
             uint nLignesNoyau = noyau.getNLignes();
             uint nColonnesNoyau = noyau.getNColonnes();
