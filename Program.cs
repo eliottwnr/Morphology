@@ -8,6 +8,7 @@ class Program {
         Objets.Noyaux.NoyauCroix noyauC = new Objets.Noyaux.NoyauCroix(5, 5);
 
         Affichage.Console.ConsoleApp afficheur = new Affichage.Console.ConsoleApp();
+        Affichage.Fichier.SauvegardeCSV csv = new Affichage.Fichier.SauvegardeCSV("Affichage/Fichier/image.csv");
 
         Console.WriteLine("Image : ");
         afficheur.ecrire(img);
@@ -19,6 +20,9 @@ class Program {
         Console.WriteLine("Image Dilatée : ");
         Image imgDilatee = Calculs.Dilatation.appliquer(img, noyauC);
         afficheur.ecrire(imgDilatee);
+
+        csv.ecrire(imgFloue);
+        csv.fermer();
 
 //        Console.WriteLine("Noyau plein: ");
 //        afficheur.afficher(noyau);
