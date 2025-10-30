@@ -7,22 +7,20 @@ namespace Affichage.Fichier {
         private string format;
         private string separateur;
 
-        private StreamWriter writer;
-
         public SauvegardeCSV(string c){
             this.cheminAcces = c;
 
             this.format = "0.00";
             this.separateur = ",";
-
-            this.writer = new StreamWriter(this.cheminAcces, true); // true pour ajouter à la fin du fichier
         }
 
-        private void ecrireLigne(string ligne){
-            this.writer.WriteLine(ligne);
+        private void ecrireLigne(string ligne, StreamWriter writer){
+            writer.WriteLine(ligne);
         }
 
         public void ecrire(IMatrice img){
+            StreamWriter writer = new StreamWriter(this.cheminAcces, true); // true pour ajouter à la fin du fichier
+
             uint nLignesImg = img.getNLignes();
             uint nColonnesImg = img.getNColonnes();
             string ligne;
@@ -34,12 +32,14 @@ namespace Affichage.Fichier {
                     ligne += img.getValeur(i, j).ToString(this.format) + this.separateur;
                 }
                 ligne += img.getValeur(i, nColonnesImg - 1).ToString(this.format);
-                ecrireLigne(ligne);
+                ecrireLigne(ligne, writer);
             }
+
+            fermer(writer);
         }
         
-        public void fermer(){
-            this.writer.Close();
+        public void fermer(StreamWriter writer){
+            writer.Close();
         }
     }
 }
