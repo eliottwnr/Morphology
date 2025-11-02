@@ -1,16 +1,19 @@
 ﻿using Objets;
 
 class Program {
-    public static void Main(){
+    public static void Main(string[] args){
         uint hauteurImg, largeurImg, hauteurCadre, largeurCadre, tailleMilieu;
+        uint typeNoyau, hauteurNoyau, largeurNoyau;
+        bool affichageCsv = false;
+        bool affichageTerminal = false;
+        string cheminImage;
+
         saisieDimensionsImage(out hauteurImg, out largeurImg, out hauteurCadre, out largeurCadre, out tailleMilieu);
         Image img = new Image(hauteurImg, largeurImg, hauteurCadre, largeurCadre, tailleMilieu);
 
-        uint typeNoyau, hauteurNoyau, largeurNoyau;
         saisieTypeNoyau(out typeNoyau);
         saisieDimensionsNoyau(out hauteurNoyau, out largeurNoyau);
-
-        Objets.IMatrice noyau;
+        Objets.Noyaux.Noyau noyau = new Objets.Noyaux.Noyau(hauteurNoyau, largeurNoyau);
 
         switch(typeNoyau){
             case 1: 
@@ -22,13 +25,48 @@ class Program {
             default: 
                 break;
         }
+
+        Image imgFloue = Calculs.FlouMoyen.appliquer(img, noyau);
+        Image imgDilatee = Calculs.Dilatation.appliquer(img, noyau);
+
+        Affichage.IAffichage afficheur;
+
+        for (uint i = 0; i < args.Length; i++){
+            if (args[i] == "-t" && !affichageTerminal){
+                affichageTerminal = true;
+                afficheur = new Affichage.Console.ConsoleApp();
+
+                Console.WriteLine("Image : ");
+                afficheur.ecrire(img);
+
+                Console.WriteLine("Image Floue : ");
+                afficheur.ecrire(imgFloue);
+
+                Console.WriteLine("Image Dilatée : ");
+                afficheur.ecrire(imgDilatee);
+            }
+
+            else if (args[i] == "-c" && !affichageCsv){
+                affichageCsv = true;
+                i++;
+                cheminImage = args[i];
+
+                afficheur = new Affichage.Fichier.SauvegardeCSV(cheminImage);
+
+                afficheur.ecrire(img);
+                afficheur.ecrire(imgFloue);
+                afficheur.ecrire(imgDilatee);
+
+            }
+        }
+
     }
 
     public static void saisieDimensionsImage(out uint hauteurImg, out uint largeurImg, out uint hauteurCadre, out uint largeurCadre, out uint tailleMilieu){
         string? saisie;
         bool saisieJuste;
 
-        Console.WriteLine("--- Saisie des dimensions de l'image ---");
+        Console.WriteLine("\n--- Saisie des dimensions de l'image ---");
 
         do {
             Console.Write("Saisir la hauteur de l'image : ");
@@ -87,7 +125,7 @@ class Program {
         string? saisie;
         bool saisieJuste;
 
-        Console.WriteLine("--- Type de Noyau ---");
+        Console.WriteLine("\n--- Type de Noyau ---");
         Console.WriteLine("1. Noyau Plein");
         Console.WriteLine("2. Noyau en Croix");
 
@@ -106,7 +144,7 @@ class Program {
         string? saisie;
         bool saisieJuste;
 
-        Console.WriteLine("--- Dimensions du noyau ---");
+        Console.WriteLine("\n--- Dimensions du noyau ---");
 
         do {
             Console.Write("Saisir la hauteur du noyau : ");
