@@ -6,7 +6,7 @@ class Program {
         uint typeNoyau, hauteurNoyau, largeurNoyau;
         bool affichageCsv = false;
         bool affichageTerminal = false;
-        string cheminImage;
+        string cheminImage = "image.csv";
 
         saisieDimensionsImage(out hauteurImg, out largeurImg, out hauteurCadre, out largeurCadre, out tailleMilieu);
         Image img = new Image(hauteurImg, largeurImg, hauteurCadre, largeurCadre, tailleMilieu);
@@ -32,34 +32,33 @@ class Program {
         Affichage.IAffichage afficheur;
 
         for (uint i = 0; i < args.Length; i++){
-            if (args[i] == "-t" && !affichageTerminal){
+            if (args[i] == "-term"){
                 affichageTerminal = true;
-                afficheur = new Affichage.Console.ConsoleApp();
-
-                Console.WriteLine("Image : ");
-                afficheur.ecrire(img);
-
-                Console.WriteLine("Image Floue : ");
-                afficheur.ecrire(imgFloue);
-
-                Console.WriteLine("Image Dilatée : ");
-                afficheur.ecrire(imgDilatee);
             }
 
-            else if (args[i] == "-c" && !affichageCsv){
+            else if (args[i] == "-csv" && !affichageCsv){
                 affichageCsv = true;
                 i++;
                 cheminImage = args[i];
-
-                afficheur = new Affichage.Fichier.SauvegardeCSV(cheminImage);
-
-                afficheur.ecrire(img);
-                afficheur.ecrire(imgFloue);
-                afficheur.ecrire(imgDilatee);
-
             }
         }
 
+        if (affichageTerminal){
+            afficheur = new Affichage.Console.ConsoleApp();
+            Console.WriteLine("Image :");
+            afficheur.ecrire(img);
+            Console.WriteLine("Image Floue :");
+            afficheur.ecrire(imgFloue);
+            Console.WriteLine("Image Dilatée :");
+            afficheur.ecrire(imgDilatee);
+        }
+
+        if (affichageCsv){
+            afficheur = new Affichage.Fichier.SauvegardeCSV(cheminImage);
+            afficheur.ecrire(img);
+            afficheur.ecrire(imgFloue);
+            afficheur.ecrire(imgDilatee);
+        }
     }
 
     public static void saisieDimensionsImage(out uint hauteurImg, out uint largeurImg, out uint hauteurCadre, out uint largeurCadre, out uint tailleMilieu){
