@@ -9,6 +9,19 @@ class Program {
         uint typeNoyau, hauteurNoyau, largeurNoyau;
         saisieTypeNoyau(out typeNoyau);
         saisieDimensionsNoyau(out hauteurNoyau, out largeurNoyau);
+
+        Objets.IMatrice noyau;
+
+        switch(typeNoyau){
+            case 1: 
+                noyau = new Objets.Noyaux.NoyauPlein(hauteurNoyau, largeurNoyau);
+                break;
+            case 2:
+                noyau = new Objets.Noyaux.NoyauCroix(hauteurNoyau, largeurNoyau);
+                break;
+            default: 
+                break;
+        }
     }
 
     public static void saisieDimensionsImage(out uint hauteurImg, out uint largeurImg, out uint hauteurCadre, out uint largeurCadre, out uint tailleMilieu){
