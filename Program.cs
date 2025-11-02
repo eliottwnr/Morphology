@@ -43,6 +43,7 @@ class Program {
             }
         }
 
+        Console.Clear();
         if (affichageTerminal){
             afficheur = new Affichage.Console.ConsoleApp();
             Console.WriteLine("Image :");
@@ -65,7 +66,8 @@ class Program {
         string? saisie;
         bool saisieJuste;
 
-        Console.WriteLine("\n--- Saisie des dimensions de l'image ---");
+        Console.Clear();
+        Console.WriteLine("--- Saisie des dimensions de l'image ---");
 
         do {
             Console.Write("Saisir la hauteur de l'image : ");
@@ -124,7 +126,8 @@ class Program {
         string? saisie;
         bool saisieJuste;
 
-        Console.WriteLine("\n--- Type de Noyau ---");
+        Console.Clear();
+        Console.WriteLine("--- Type de Noyau ---");
         Console.WriteLine("1. Noyau Plein");
         Console.WriteLine("2. Noyau en Croix");
 
@@ -143,7 +146,8 @@ class Program {
         string? saisie;
         bool saisieJuste;
 
-        Console.WriteLine("\n--- Dimensions du noyau ---");
+        Console.Clear();
+        Console.WriteLine("--- Dimensions du noyau ---");
 
         do {
             Console.Write("Saisir la hauteur du noyau : ");
