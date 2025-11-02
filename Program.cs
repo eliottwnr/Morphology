@@ -5,6 +5,10 @@ class Program {
         uint hauteurImg, largeurImg, hauteurCadre, largeurCadre, tailleMilieu;
         saisieDimensionsImage(out hauteurImg, out largeurImg, out hauteurCadre, out largeurCadre, out tailleMilieu);
         Image img = new Image(hauteurImg, largeurImg, hauteurCadre, largeurCadre, tailleMilieu);
+
+        uint typeNoyau, hauteurNoyau, largeurNoyau;
+        saisieTypeNoyau(out typeNoyau);
+        saisieDimensionsNoyau(out hauteurNoyau, out largeurNoyau);
     }
 
     public static void saisieDimensionsImage(out uint hauteurImg, out uint largeurImg, out uint hauteurCadre, out uint largeurCadre, out uint tailleMilieu){
@@ -78,6 +82,33 @@ class Program {
             Console.Write("-> ");
             saisie = Console.ReadLine();
             saisieJuste = uint.TryParse(saisie, out typeNoyau);
+
+            if (!saisieJuste){
+                Console.WriteLine("Saisie incorrecte !");
+            }
+        } while (!saisieJuste);
+    }
+
+    public static void saisieDimensionsNoyau(out uint hauteur, out uint largeur){
+        string? saisie;
+        bool saisieJuste;
+
+        Console.WriteLine("--- Dimensions du noyau ---");
+
+        do {
+            Console.Write("Saisir la hauteur du noyau : ");
+            saisie = Console.ReadLine();
+            saisieJuste = uint.TryParse(saisie, out hauteur);
+
+            if (!saisieJuste){
+                Console.WriteLine("Saisie incorrecte !");
+            }
+        } while (!saisieJuste);
+
+        do {
+            Console.Write("Saisir la largeur du noyau : ");
+            saisie = Console.ReadLine();
+            saisieJuste = uint.TryParse(saisie, out largeur);
 
             if (!saisieJuste){
                 Console.WriteLine("Saisie incorrecte !");
