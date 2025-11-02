@@ -41,3 +41,9 @@ eval $commande
 if [ $navigateur -eq 1 ]; then 
     python Affichage/Fichier/afficheCsv.py $cheminImage
 fi
+
+read -p "Supprimer le fichier .csv ? [O/n] " supprimeCSV
+
+if [ "$supprimeCSV" = "O" -o "$supprimeCSV" = "o" -o "$supprimeCSV" = "Oui" -o "$supprimeCSV" = "oui" ]; then
+    rm $cheminImage
+fi
