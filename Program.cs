@@ -5,38 +5,13 @@ class Program {
         uint hauteurImg, largeurImg, hauteurCadre, largeurCadre, tailleMilieu;
         saisieDimensionsImage(out hauteurImg, out largeurImg, out hauteurCadre, out largeurCadre, out tailleMilieu);
         Image img = new Image(hauteurImg, largeurImg, hauteurCadre, largeurCadre, tailleMilieu);
-
-//        Objets.Noyaux.NoyauCroix noyau = new Objets.Noyaux.NoyauCroix(50, 50);
-//
-//        Image imgFloue = Calculs.FlouMoyen.appliquer(img, noyau);
-//        Image imgDilatee = Calculs.Dilatation.appliquer(img, noyau);
-//
-//        Affichage.Fichier.SauvegardeCSV csv = new Affichage.Fichier.SauvegardeCSV("Affichage/Fichier/image.csv");
-//        Affichage.Console.ConsoleApp afficheur = new Affichage.Console.ConsoleApp();
-//        
-//        Console.WriteLine("Image : ");
-//        afficheur.ecrire(img);
-//
-//        Console.WriteLine("Image Floue : ");
-//        afficheur.ecrire(imgFloue);
-//
-//        Console.WriteLine("Image Dilatée : ");
-//        afficheur.ecrire(imgDilatee);
-//
-//        csv.ecrire(img);
-//        csv.ecrire(imgFloue);
-//        csv.ecrire(imgDilatee);
-
-//        Console.WriteLine("Noyau plein: ");
-//        afficheur.afficher(noyau);
-//
-//        Console.WriteLine("Noyau Croix : ");
-//        afficheur.afficher(noyauC);
     }
 
     public static void saisieDimensionsImage(out uint hauteurImg, out uint largeurImg, out uint hauteurCadre, out uint largeurCadre, out uint tailleMilieu){
         string? saisie;
         bool saisieJuste;
+
+        Console.WriteLine("--- Saisie des dimensions de l'image ---");
 
         do {
             Console.Write("Saisir la hauteur de l'image : ");
@@ -84,6 +59,25 @@ class Program {
             Console.Write("Saisir la taille du milieu : ");
             saisie = Console.ReadLine();
             saisieJuste = uint.TryParse(saisie, out tailleMilieu);
+
+            if (!saisieJuste){
+                Console.WriteLine("Saisie incorrecte !");
+            }
+        } while (!saisieJuste);
+    }
+
+    public static void saisieTypeNoyau(out uint typeNoyau){
+        string? saisie;
+        bool saisieJuste;
+
+        Console.WriteLine("--- Type de Noyau ---");
+        Console.WriteLine("1. Noyau Plein");
+        Console.WriteLine("2. Noyau en Croix");
+
+        do {
+            Console.Write("-> ");
+            saisie = Console.ReadLine();
+            saisieJuste = uint.TryParse(saisie, out typeNoyau);
 
             if (!saisieJuste){
                 Console.WriteLine("Saisie incorrecte !");
