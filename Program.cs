@@ -28,6 +28,7 @@ class Program {
 
         Image imgFloue = Calculs.FlouMoyen.appliquer(img, noyau);
         Image imgDilatee = Calculs.Dilatation.appliquer(img, noyau);
+        Image imgFloueBinarisee = Calculs.Binarisation.appliquer(imgFloue, 0.5);
 
         Affichage.IAffichage afficheur;
 
@@ -52,6 +53,8 @@ class Program {
             afficheur.ecrire(imgFloue);
             Console.WriteLine("Image Dilatée :");
             afficheur.ecrire(imgDilatee);
+            Console.WriteLine("Image Floue puis binarisée :");
+            afficheur.ecrire(imgFloueBinarisee);
         }
 
         if (affichageCsv){
@@ -59,6 +62,7 @@ class Program {
             afficheur.ecrire(img);
             afficheur.ecrire(imgFloue);
             afficheur.ecrire(imgDilatee);
+            afficheur.ecrire(imgFloueBinarisee);
         }
     }
 
