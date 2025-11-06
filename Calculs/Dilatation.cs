@@ -1,7 +1,7 @@
 using Objets;
 
 namespace Calculs {
-    public class Dilatation : ICalcul {
+    public class Dilatation : ICalcul <Objets.Noyaux.Noyau> {
         public static Image appliquer(Image img, Objets.Noyaux.Noyau noyau){
             uint nLignesImg = img.getNLignes();
             uint nColonnesImg = img.getNColonnes();
