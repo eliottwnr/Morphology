@@ -5,7 +5,7 @@ Those functions are very basic for now but they will be much more difficult late
 
 ## ToDo list 
 
-- [ ] Create software architecture (files organisation)
+- [x] Create software architecture (files organisation)
 - [ ] Create images classes (C#)
 - [ ] Create Kernel class for convolution (C#) 
 - [ ] Create calculation functions (C)

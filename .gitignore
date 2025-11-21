@@ -1,0 +1,3 @@
+# dotnet build files
+src/bin
+src/obj
