@@ -67,7 +67,7 @@ public class Image {
     /// <param name="xCoords">Pixel's X coordinate</param>
     /// <param name="yCoords">Pixel's Y coordinate</param>
     /// <exception cref="ArgumentOutOfRangeException">Thrown when xCoords or yCoords are out of bounds</exception>
-    public uint getRedValue(uint xCoords, uint yCoords){
+    public byte getRedValue(uint xCoords, uint yCoords){
         this.ensureCoordinatesInBounds(xCoords, yCoords);
 
         return this.img[yCoords, xCoords].red;
@@ -79,7 +79,7 @@ public class Image {
     /// <param name="xCoords">Pixel's X coordinate</param>
     /// <param name="yCoords">Pixel's Y coordinate</param>
     /// <exception cref="ArgumentOutOfRangeException">Thrown when xCoords or yCoords are out of bounds</exception>
-    public uint getGreenValue(uint xCoords, uint yCoords){
+    public byte getGreenValue(uint xCoords, uint yCoords){
         this.ensureCoordinatesInBounds(xCoords, yCoords);
 
         return this.img[yCoords, xCoords].green;
@@ -91,7 +91,7 @@ public class Image {
     /// <param name="xCoords">Pixel's X coordinate</param>
     /// <param name="yCoords">Pixel's Y coordinate</param>
     /// <exception cref="ArgumentOutOfRangeException">Thrown when xCoords or yCoords are out of bounds</exception>
-    public uint getBlueValue(uint xCoords, uint yCoords){
+    public byte getBlueValue(uint xCoords, uint yCoords){
         this.ensureCoordinatesInBounds(xCoords, yCoords);
 
         return this.img[yCoords, xCoords].blue;
@@ -104,10 +104,10 @@ public class Image {
     /// <param name="xCoords">Pixel's X coordinate</param>
     /// <param name="yCoords">Pixel's Y coordinate</param>
     /// <exception cref="ArgumentOutOfRangeException">Thrown when xCoords or yCoords are out of bounds</exception>
-    public uint[] getValues(uint xCoords, uint yCoords){
+    public byte[] getValues(uint xCoords, uint yCoords){
         this.ensureCoordinatesInBounds(xCoords, yCoords);
 
-        uint[] values = {
+        byte[] values = {
             this.img[yCoords, xCoords].red,
             this.img[yCoords, xCoords].green, 
             this.img[yCoords, xCoords].blue
