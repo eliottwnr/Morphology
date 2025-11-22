@@ -30,9 +30,16 @@ public partial class ImageView : IViews {
     }
 
     /// <summary>
-    /// Print an error message related to image displaying issue
+    /// Prints an error message related to image displaying issue
     /// </summary>
     public void printPrintError(){
         System.Console.WriteLine("Error displaying the image...");
+    }
+
+    /// <summary>
+    /// Prints an invalid input message
+    /// </summary>
+    public void printInvalidInput(){
+        System.Console.WriteLine("Invalid input !");
     }
 }
