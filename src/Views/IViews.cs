@@ -7,6 +7,8 @@ public interface IViews {
 
     public void printPrintError();
     public void printInvalidInput();
+    public void printSetError();
+    public void printGetError();
 
     public string? inputImageWidth();
     public string? inputImageHeight();

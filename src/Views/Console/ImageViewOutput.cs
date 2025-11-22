@@ -42,4 +42,18 @@ public partial class ImageView : IViews {
     public void printInvalidInput(){
         System.Console.WriteLine("Invalid input !");
     }
+
+    /// <summary>
+    /// Prints a set value error
+    /// </summary>
+    public void printSetError(){
+        System.Console.WriteLine("Unable to set value !");
+    }
+
+    /// <summary>
+    /// Prints a get value error
+    /// </summary>
+    public void printGetError(){
+        System.Console.WriteLine("Unable to get value !");
+    }
 }
