@@ -1,0 +1,31 @@
+namespace Views.Console;
+
+using Models;
+
+public partial class ImageView {
+    /// <summary>
+    /// Prints given R, G, B values
+    /// </summary>
+    /// <param name="red">Red value</param>
+    /// <param name="green">Green value</param>
+    /// <param name="blue">Blue value</param>
+    public void printRGB(byte red, byte green, byte blue){
+        System.Console.Write($"({red}, {green}, {blue})");
+    }
+
+    /// <summary>
+    /// Prints given image
+    /// </summary>
+    /// <param name="img">Models.Image object to be displayed</param>
+    public void printImage(Image img){
+        uint x, y;
+
+        for (y = 0; y < img.height; y++){
+            for (x = 0; x < img.width; x++){
+                this.printRGB(img.getRedValue(x, y), img.getGreenValue(x, y), img.getBlueValue(x, y));
+                System.Console.Write(" ");
+            }
+            System.Console.WriteLine();
+        }
+    }
+}
