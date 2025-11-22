@@ -9,8 +9,6 @@ public class Image {
     /// <param name="b">Blue value</param>
     private struct Pixel {
         public byte red, green, blue;
-
-        public const uint MAX_VALUE = 255; // maximum pixel value
     }
 
     // readonly width and height
