@@ -44,4 +44,44 @@ public class ImageController {
             this.view.printPrintError();
         }
     }
+
+    /// <summary>
+    /// Get's the user input and return the image's width
+    /// </summary>
+    public uint getNewImageWidth(){
+        string? input;
+        bool validInput;
+        uint width;
+
+        do {
+            input = this.view.inputImageWidth();
+            validInput = uint.TryParse(input, out width);
+
+            if (!validInput){
+                this.view.printInvalidInput();
+            }
+        } while (!validInput);
+
+        return width;
+    }
+
+    /// <summary>
+    /// Get's the user input and return the image's height
+    /// </summary>
+    public uint getNewImageHeight(){
+        string? input;
+        bool validInput;
+        uint height;
+
+        do {
+            input = this.view.inputImageHeight();
+            validInput = uint.TryParse(input, out height);
+
+            if (!validInput){
+                this.view.printInvalidInput();
+            }
+        } while (!validInput);
+
+        return height;
+    }
 }
