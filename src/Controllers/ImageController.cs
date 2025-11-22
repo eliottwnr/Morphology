@@ -18,7 +18,7 @@ public class ImageController {
     }
 
     /// <summary>
-    /// Set the used Views.IViews to use
+    /// Sets the used Views.IViews to use
     /// </summary>
     /// <param name="v">The Views.IViews to use</param>
     public void setView(IViews v){
@@ -26,7 +26,7 @@ public class ImageController {
     }
 
     /// <summary>
-    /// Set the used Models.Image to use
+    /// Sets the used Models.Image to use
     /// </summary>
     /// <param name="i">The Models.Image to use</param>
     public void setImage(Image i){
@@ -34,7 +34,7 @@ public class ImageController {
     }
 
     /// <summary>
-    /// Display the full image, or an error message if not possible
+    /// Displays the full image, or an error message if not possible
     /// </summary>
     public void displayImage(){
         try {
