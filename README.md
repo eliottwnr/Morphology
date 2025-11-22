@@ -6,7 +6,7 @@ Those functions are very basic for now but they will be much more difficult late
 ## ToDo list 
 
 - [x] Create software architecture (files organisation)
-- [ ] Create images classes (C#)
+- [x] Create image class (C#)
 - [ ] Create Kernel class for convolution (C#) 
 - [ ] Create calculation functions (C)
 - [ ] Create a UI (CLI) (C#)
