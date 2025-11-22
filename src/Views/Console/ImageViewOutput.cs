@@ -2,14 +2,14 @@ namespace Views.Console;
 
 using Models;
 
-public partial class ImageView {
+public partial class ImageView : IViews {
     /// <summary>
     /// Prints given R, G, B values
     /// </summary>
     /// <param name="red">Red value</param>
     /// <param name="green">Green value</param>
     /// <param name="blue">Blue value</param>
-    public void printRGB(byte red, byte green, byte blue){
+    private void printRGB(byte red, byte green, byte blue){
         System.Console.Write($"({red}, {green}, {blue})");
     }
 
@@ -27,5 +27,12 @@ public partial class ImageView {
             }
             System.Console.WriteLine();
         }
+    }
+
+    /// <summary>
+    /// Print an error message related to image displaying issue
+    /// </summary>
+    public void printPrintError(){
+        System.Console.WriteLine("Error displaying the image...");
     }
 }
