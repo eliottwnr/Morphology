@@ -54,11 +54,11 @@ public class Image {
     /// <param name="yCoords">Pixel's Y coordinate</param>
     /// <exception cref="ArgumentOutOfRangeException">Thrown if coordinates aren't in bounds</exception>
     private void ensureCoordinatesInBounds(uint xCoords, uint yCoords){
-        if (xCoords <= this.width){
+        if (xCoords >= this.width){
             throw new ArgumentOutOfRangeException("xCoords");
         }
 
-        if (yCoords <= this.height){
+        if (yCoords >= this.height){
             throw new ArgumentOutOfRangeException("yCoords");
         }
     }
