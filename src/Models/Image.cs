@@ -28,6 +28,7 @@ public class Image {
         this.height = h;
 
         this.img = new Pixel[this.height, this.width];
+        this.init();
     }
 
     /// <summary>
