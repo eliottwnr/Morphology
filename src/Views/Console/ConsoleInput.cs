@@ -1,6 +1,6 @@
-namespace Views.Console;
+namespace Views;
 
-public partial class ImageView : IViews {
+public partial class Console : IViews {
     /// <summary>
     /// Prints a prompt and read user input
     /// </summary>

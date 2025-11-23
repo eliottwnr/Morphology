@@ -1,8 +1,8 @@
-namespace Views.Console;
+namespace Views;
 
 using Models;
 
-public partial class ImageView : IViews {
+public partial class Console : IViews {
     /// <summary>
     /// Prints given R, G, B values
     /// </summary>
