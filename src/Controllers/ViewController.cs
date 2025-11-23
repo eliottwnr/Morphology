@@ -3,7 +3,7 @@ namespace Controllers;
 using Views;
 using Models;
 
-public class ImageController {
+public class ViewController {
     private IViews view;
     private Image img;
 
@@ -12,7 +12,7 @@ public class ImageController {
     /// </summary>
     /// <param name="v">The Views.IViews to use</param>
     /// <param name="i">The Models.Image to use</param>
-    public ImageController(IViews v, Image i){
+    public ViewController(IViews v, Image i){
         this.view = v;
         this.img = i;
     }
