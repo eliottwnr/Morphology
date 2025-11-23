@@ -5,16 +5,13 @@ using Models;
 
 public class ViewController {
     private IViews view;
-    private Image img;
 
     /// <summary>
     /// Creates a new ImageController 
     /// </summary>
     /// <param name="v">The Views.IViews to use</param>
-    /// <param name="i">The Models.Image to use</param>
-    public ViewController(IViews v, Image i){
+    public ViewController(IViews v){
         this.view = v;
-        this.img = i;
     }
 
     /// <summary>
@@ -26,19 +23,12 @@ public class ViewController {
     }
 
     /// <summary>
-    /// Sets the used Models.Image to use
-    /// </summary>
-    /// <param name="i">The Models.Image to use</param>
-    public void setImage(Image i){
-        this.img = i;
-    }
-
-    /// <summary>
     /// Displays the full image, or an error message if not possible
     /// </summary>
-    public void displayImage(){
+    /// <param name="img">Image to be displayed</param>
+    public void displayImage(Image img){
         try {
-            this.view.printImage(this.img);
+            this.view.printImage(img);
         }
         catch (ArgumentOutOfRangeException){
             this.view.printPrintError();
