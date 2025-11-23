@@ -83,6 +83,20 @@ public class ViewController {
     }
 
     /// <summary>
+    /// Returns a new Models.Kernel based on input width and height
+    /// </summary>
+    public Kernel createKernel(Image img){
+        try {
+            return new Kernel(getNewKernelWidth(), getNewKernelHeight(), img);
+        }
+        catch (ArgumentOutOfRangeException){
+            // while given width and height aren't valid 
+            this.view.printSetError();
+            return this.createKernel(img);
+        }
+    }
+
+    /// <summary>
     /// Gets the user input and return the kernel's width 
     /// </summary>
     public uint getNewKernelWidth(){
