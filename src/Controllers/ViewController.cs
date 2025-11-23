@@ -36,6 +36,13 @@ public class ViewController {
     }
 
     /// <summary>
+    /// Returns a new Models.Image based on input width and height
+    /// </summary>
+    public Image createImage(){
+        return new Image(getNewImageWidth(), getNewImageHeight());
+    }
+
+    /// <summary>
     /// Get's the user input and return the image's width
     /// </summary>
     public uint getNewImageWidth(){
