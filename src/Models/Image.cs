@@ -15,8 +15,7 @@ public class Image {
     public uint width {get; private set; }
     public uint height {get; private set; }
 
-    private Pixel[,] img;
-
+    private Pixel[] img;
 
     /// <summary>
     /// Creates a new Image object 
@@ -27,21 +26,33 @@ public class Image {
         this.width = w;
         this.height = h;
 
-        this.img = new Pixel[this.height, this.width];
+        this.img = new Pixel[this.height * this.width];
         this.init();
+    }
+
+    /// <summary>
+    /// Returns 1D index of Pixel when given 2D indexes
+    /// </summary>
+    /// <param name="xCoords">Pixel's 2D X coordinate</param>
+    /// <param name="yCoords">Pixel's 2D Y coordinate</param>
+    private uint getIndex(uint xCoords, uint yCoords){
+        return (yCoords * this.width + xCoords);
     }
 
     /// <summary>
     /// Initializes image with 0 values everywhere (black)
     /// </summary>
     public void init(){
+        uint pixelIndex;
         uint i, j;
 
         for (i = 0; i < this.height; i++){
             for (j = 0; j < this.width; j++){
-                this.img[i, j].red = 0;
-                this.img[i, j].green = 0;
-                this.img[i, j].blue = 0;
+                pixelIndex = getIndex(i, j);
+
+                this.img[pixelIndex].red = 0;
+                this.img[pixelIndex].green = 0;
+                this.img[pixelIndex].blue = 0;
             }
         }
     }
@@ -71,7 +82,7 @@ public class Image {
     public byte getRedValue(uint xCoords, uint yCoords){
         this.ensureCoordinatesInBounds(xCoords, yCoords);
 
-        return this.img[yCoords, xCoords].red;
+        return this.img[getIndex(xCoords, yCoords)].red;
     }
 
     /// <summary>
@@ -83,7 +94,7 @@ public class Image {
     public byte getGreenValue(uint xCoords, uint yCoords){
         this.ensureCoordinatesInBounds(xCoords, yCoords);
 
-        return this.img[yCoords, xCoords].green;
+        return this.img[getIndex(xCoords, yCoords)].green;
     }
 
     /// <summary>
@@ -95,7 +106,7 @@ public class Image {
     public byte getBlueValue(uint xCoords, uint yCoords){
         this.ensureCoordinatesInBounds(xCoords, yCoords);
 
-        return this.img[yCoords, xCoords].blue;
+        return this.img[getIndex(xCoords, yCoords)].blue;
     }
 
     /// <summary>
@@ -108,10 +119,12 @@ public class Image {
     public byte[] getValues(uint xCoords, uint yCoords){
         this.ensureCoordinatesInBounds(xCoords, yCoords);
 
+        uint pixelIndex = getIndex(xCoords, yCoords);
+
         byte[] values = {
-            this.img[yCoords, xCoords].red,
-            this.img[yCoords, xCoords].green, 
-            this.img[yCoords, xCoords].blue
+            this.img[pixelIndex].red,
+            this.img[pixelIndex].green, 
+            this.img[pixelIndex].blue
         };
         return values;
     }
@@ -126,7 +139,7 @@ public class Image {
     public void setRedValue(uint xCoords, uint yCoords, byte value){
         this.ensureCoordinatesInBounds(xCoords, yCoords);
 
-        this.img[yCoords, xCoords].red = value;
+        this.img[getIndex(xCoords, yCoords)].red = value;
     }
 
     /// <summary>
@@ -139,7 +152,7 @@ public class Image {
     public void setGreenValue(uint xCoords, uint yCoords, byte value){
         this.ensureCoordinatesInBounds(xCoords, yCoords);
 
-        this.img[yCoords, xCoords].green = value;
+        this.img[getIndex(xCoords, yCoords)].green = value;
     }
 
     /// <summary>
@@ -152,7 +165,7 @@ public class Image {
     public void setBlueValue(uint xCoords, uint yCoords, byte value){
         this.ensureCoordinatesInBounds(xCoords, yCoords);
 
-        this.img[yCoords, xCoords].blue = value;
+        this.img[getIndex(xCoords, yCoords)].blue = value;
     }
 
     /// <summary>
@@ -170,8 +183,10 @@ public class Image {
             throw new ArgumentException("values argument doesn't have a length of 3");
         }
 
-        this.img[yCoords, xCoords].red = values[0];
-        this.img[yCoords, xCoords].green = values[1];
-        this.img[yCoords, xCoords].blue = values[2];
+        uint pixelIndex = getIndex(xCoords, yCoords);
+
+        this.img[pixelIndex].red = values[0];
+        this.img[pixelIndex].green = values[1];
+        this.img[pixelIndex].blue = values[2];
     }
 }
