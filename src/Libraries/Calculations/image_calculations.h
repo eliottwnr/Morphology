@@ -8,4 +8,6 @@ struct Pixel {
      unsigned char blue;
 };
 
+unsigned int get_index(unsigned int width, unsigned int height, unsigned int xCoords, unsigned int yCoords);
+
 #endif
