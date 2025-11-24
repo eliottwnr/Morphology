@@ -1,5 +1,7 @@
 namespace Models;
 
+using System.Runtime.InteropServices;
+
 public class Image {
     /// <summary> 
     /// Creates a pixel with red, green and blue values
@@ -7,6 +9,7 @@ public class Image {
     /// <param name="r">Red value</param>
     /// <param name="g">Green value</param>
     /// <param name="b">Blue value</param>
+    [StructLayout(LayoutKind.Sequential)] // avoids padding
     private struct Pixel {
         public byte red, green, blue;
     }
