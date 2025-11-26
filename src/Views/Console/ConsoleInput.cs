@@ -2,6 +2,13 @@ namespace Views;
 
 public partial class Console : IViews {
     /// <summary>
+    /// General purpose input
+    /// </summary>
+    public string? input(){
+        return System.Console.ReadLine();
+    }
+
+    /// <summary>
     /// Prints a prompt and read user input
     /// </summary>
     public string? inputImageWidth(){
