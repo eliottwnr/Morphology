@@ -73,8 +73,13 @@ public partial class Console : IViews {
         System.Console.WriteLine("-- Main menu --\n");
 
         System.Console.WriteLine("1. Manage images");
+        System.Console.WriteLine("\t1. Create");
+        System.Console.WriteLine("\t2. Display");
         System.Console.WriteLine("2. Manage kernels");
+        System.Console.WriteLine("\t1. Create");
+        System.Console.WriteLine("\t2. Display");
         System.Console.WriteLine("3. Apply morphology");
+        System.Console.WriteLine("\t1. Averaging");
         System.Console.WriteLine("4. Quit");
     }
 

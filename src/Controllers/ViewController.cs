@@ -36,13 +36,6 @@ public class ViewController {
     }
 
     /// <summary>
-    /// Returns a new Models.Image based on input width and height
-    /// </summary>
-    public Image createImage(){
-        return new Image(getNewImageWidth(), getNewImageHeight());
-    }
-
-    /// <summary>
     /// Gets the user input and return the image's width
     /// </summary>
     public uint getNewImageWidth(){
@@ -80,20 +73,6 @@ public class ViewController {
         } while (!validInput);
 
         return height;
-    }
-
-    /// <summary>
-    /// Returns a new Models.Kernel based on input width and height
-    /// </summary>
-    public Kernel createKernel(Image img){
-        try {
-            return new Kernel(getNewKernelWidth(), getNewKernelHeight(), img);
-        }
-        catch (ArgumentOutOfRangeException){
-            // while given width and height aren't valid 
-            this.view.printSetError();
-            return this.createKernel(img);
-        }
     }
 
     /// <summary>
@@ -139,22 +118,31 @@ public class ViewController {
     /// <summary>
     /// Gets the user's main menu choice
     /// </summary>
-    public uint getMainMenuChoice(){
+    public uint[] getMainMenuChoice(){
         string? input;
-        bool validInput;
-        uint choice;
+
+        bool validInput = false;
+        uint[] choice = new uint[2];
+
+        string[] validMenu = {"1.1", "1.2", "2.1", "2.2", "3.1", "4"};
+        bool menuExists = false;
 
         this.view.printMenu();
 
         do {
             this.view.printPrompt();
             input = this.view.input();
-            validInput = uint.TryParse(input, out choice);
 
-            if (!validInput || choice < 1 || choice > 4){
+            if (input != null){
+                menuExists = (validMenu.Contains(input));
+                // parse 1st and 3rd elements of the input into main menu and submenu choice (choice[0] and choice[1])
+                validInput = uint.TryParse(input[0].ToString(), out choice[0]) || uint.TryParse(input[2].ToString(), out choice[1]); 
+            }
+
+            if (input == null || !validInput || !menuExists){
                 this.view.printInvalidInput();
             }
-        } while (!validInput || choice < 1 || choice > 4);
+        } while (input == null || !validInput || !menuExists);
 
         return choice;
     }
