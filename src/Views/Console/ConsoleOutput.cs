@@ -56,4 +56,30 @@ public partial class Console : IViews {
     public void printGetError(){
         System.Console.WriteLine("Unable to get value !");
     }
+
+    /// <summary> 
+    /// Clears the console
+    /// </summary>
+    private void clearConsole(){
+        System.Console.Clear();
+    }
+
+    /// <summary>
+    /// Prints the menu
+    /// </summary>
+    public void printMenu(){
+        this.clearConsole();
+
+        System.Console.WriteLine("1. Manage images");
+        System.Console.WriteLine("2. Manage kernels");
+        System.Console.WriteLine("3. Apply morphology");
+        System.Console.WriteLine("4. Quit");
+    }
+
+    /// <summary>
+    /// Prints a prompt
+    /// </summary>
+    public void printPrompt(){
+        System.Console.Write("--> ");
+    }
 }
