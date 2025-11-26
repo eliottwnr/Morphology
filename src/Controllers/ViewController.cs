@@ -135,4 +135,34 @@ public class ViewController {
 
         return height;
     }
+
+    /// <summary>
+    /// Gets the user's main menu choice
+    /// </summary>
+    public uint getMainMenuChoice(){
+        string? input;
+        bool validInput;
+        uint choice;
+
+        this.view.printMenu();
+
+        do {
+            this.view.printPrompt();
+            input = this.view.input();
+            validInput = uint.TryParse(input, out choice);
+
+            if (!validInput || choice < 1 || choice > 4){
+                this.view.printInvalidInput();
+            }
+        } while (!validInput || choice < 1 || choice > 4);
+
+        return choice;
+    }
+
+    /// <summary>
+    /// Displays a set error 
+    /// </summary>
+    public void displaySetError(){
+        this.view.printSetError();
+    }
 }
