@@ -7,7 +7,7 @@ Those functions are very basic for now but they will be much more difficult late
 
 - [x] Create software architecture (files organisation)
 - [x] Create image class (C#)
-- [ ] Create Kernel class for convolution (C#) 
-- [ ] Create calculation functions (C)
+- [x] Create Kernel class for convolution (C#) 
+- [x] Create calculation functions (C)
 - [ ] Create a UI (CLI) (C#)
 - [ ] Implement .csv support (import/export image or kernel from/to csv file) (C#)
