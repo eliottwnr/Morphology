@@ -9,8 +9,8 @@ public class Image {
     /// <param name="r">Red value</param>
     /// <param name="g">Green value</param>
     /// <param name="b">Blue value</param>
-    [StructLayout(LayoutKind.Sequential)] // avoids padding
-    private struct Pixel {
+    [StructLayout(LayoutKind.Sequential, Pack = 1)] // avoids padding
+    public struct Pixel {
         public byte red, green, blue;
     }
 
@@ -57,6 +57,19 @@ public class Image {
                 this.img[pixelIndex].green = 0;
                 this.img[pixelIndex].blue = 0;
             }
+        }
+    }
+
+    public Pixel[] getImg(){
+        return this.img;
+    }
+
+    public void setImg(Pixel[] i){
+        if (i.Length == this.img.Length){
+            this.img = i;
+        }
+        else {
+            throw new ArgumentException("The provided array's length doesn't fit the original array's length");
         }
     }
 
