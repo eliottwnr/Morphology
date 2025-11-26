@@ -4,3 +4,7 @@ src/obj
 
 # project diagram
 project.svg
+
+# libraries tests
+src/Libraries/main.c
+src/Libraries/a.out
