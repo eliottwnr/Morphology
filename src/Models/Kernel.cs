@@ -1,7 +1,7 @@
 namespace Models;
 
 public class Kernel : Image {
-    private Image img; // binds the kernel with an image
+    public Image img; // binds the kernel with an image
 
     /// <summary>
     /// Creates a Kernel object only if given width and height are less than image's width and height
