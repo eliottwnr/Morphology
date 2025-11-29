@@ -3,15 +3,21 @@ namespace Models;
 using System.Runtime.InteropServices;
 
 public class Image {
-    /// <summary> 
-    /// Creates a pixel with red, green and blue values
-    /// </summary>
-    /// <param name="r">Red value</param>
-    /// <param name="g">Green value</param>
-    /// <param name="b">Blue value</param>
     [StructLayout(LayoutKind.Sequential, Pack = 1)] // avoids padding
     public struct Pixel {
         public byte red, green, blue;
+
+        /// <summary> 
+        /// Creates a pixel with red, green and blue values
+        /// </summary>
+        /// <param name="r">Red value</param>
+        /// <param name="g">Green value</param>
+        /// <param name="b">Blue value</param>
+        public Pixel(byte r, byte g, byte b){
+            this.red = r;
+            this.green = g;
+            this.blue = b;
+        }
     }
 
     // readonly width and height
