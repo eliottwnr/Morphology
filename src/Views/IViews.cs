@@ -18,4 +18,5 @@ public interface IViews {
     public string? inputImageHeight();
     public string? inputKernelWidth();
     public string? inputKernelHeight();
+    public string? quitPreview();
 }

@@ -39,4 +39,9 @@ public partial class Console : IViews {
         System.Console.Write("Input kernel's height: ");
         return System.Console.ReadLine();
     }
+
+    public string? quitPreview(){
+        System.Console.Write("press any key to quit preview...");
+        return System.Console.ReadLine();
+    }
 }
