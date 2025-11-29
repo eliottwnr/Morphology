@@ -22,7 +22,7 @@ public class Kernel : Image {
     /// <param name="width">Kernel's future width</param>
     /// <param name="imageWidth">Image's width</param>
     /// <exception cref="ArgumentOutOfRangeException">Thrown when given width is more than image's width</exception>
-    private static uint validateWidth(uint width, uint imageWidth){
+    public static uint validateWidth(uint width, uint imageWidth){
         if (width > imageWidth){
             throw new ArgumentOutOfRangeException("Kernel's width must be less than image's width");
         }
@@ -37,7 +37,7 @@ public class Kernel : Image {
     /// <param name="height">Kernel's future height</param>
     /// <param name="imageHeight">Image's height</param>
     /// <exception cref="ArgumentOutOfRangeException">Thrown when given height is more than image's height</exception>
-    private static uint validateHeight(uint height, uint imageHeight){
+    public static uint validateHeight(uint height, uint imageHeight){
         if (height > imageHeight){
             throw new ArgumentOutOfRangeException("Kernel's height must be less than image's height");
         }
