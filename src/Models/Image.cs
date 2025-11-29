@@ -138,16 +138,13 @@ public class Image {
     /// <param name="xCoords">Pixel's X coordinate</param>
     /// <param name="yCoords">Pixel's Y coordinate</param>
     /// <exception cref="ArgumentOutOfRangeException">Thrown when xCoords or yCoords are out of bounds</exception>
-    public byte[] getValues(uint xCoords, uint yCoords){
+    public Pixel getValues(uint xCoords, uint yCoords){
         this.ensureCoordinatesInBounds(xCoords, yCoords);
 
         uint pixelIndex = getIndex(xCoords, yCoords);
 
-        byte[] values = {
-            this.img[pixelIndex].red,
-            this.img[pixelIndex].green, 
-            this.img[pixelIndex].blue
-        };
+        Pixel values = new Pixel(this.img[pixelIndex].red, this.img[pixelIndex].green, this.img[pixelIndex].blue);
+
         return values;
     }
 
@@ -197,18 +194,13 @@ public class Image {
     /// <param name="yCoords">Pixel's Y coordinate</param>
     /// <param name="values">Array of [R, G, B] values (must be in that order)</param>
     /// <exception cref="ArgumentOutOfRangeException">Thrown when xCoords or yCoords are out of bounds</exception>
-    /// <exception cref="ArgumentException">Thrown when values array doesn't have a length of 3</exception>
-    public void setValues(uint xCoords, uint yCoords, byte[] values){
+    public void setValues(uint xCoords, uint yCoords, Pixel values){
         this.ensureCoordinatesInBounds(xCoords, yCoords);
-
-        if (values.Length != 3){
-            throw new ArgumentException("values argument doesn't have a length of 3");
-        }
 
         uint pixelIndex = getIndex(xCoords, yCoords);
 
-        this.img[pixelIndex].red = values[0];
-        this.img[pixelIndex].green = values[1];
-        this.img[pixelIndex].blue = values[2];
+        this.img[pixelIndex].red = values.red;
+        this.img[pixelIndex].green = values.green;
+        this.img[pixelIndex].blue = values.blue;
     }
 }
