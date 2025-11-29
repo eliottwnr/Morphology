@@ -29,6 +29,7 @@ public class ViewController {
     public void displayImage(Image img){
         try {
             this.view.printImage(img);
+            this.view.quitPreview();
         }
         catch (ArgumentOutOfRangeException){
             this.view.printPrintError();
@@ -121,7 +122,8 @@ public class ViewController {
     public uint[] getMainMenuChoice(){
         string? input;
 
-        bool validInput = false;
+        bool validInputMainMenu = false;
+        bool validInputSubMenu = true;
         uint[] choice = new uint[2];
 
         string[] validMenu = {"1.1", "1.2", "2.1", "2.2", "3.1", "4"};
@@ -136,13 +138,18 @@ public class ViewController {
             if (input != null){
                 menuExists = (validMenu.Contains(input));
                 // parse 1st and 3rd elements of the input into main menu and submenu choice (choice[0] and choice[1])
-                validInput = uint.TryParse(input[0].ToString(), out choice[0]) || uint.TryParse(input[2].ToString(), out choice[1]); 
+                if (input.Length >= 1){
+                    validInputMainMenu = uint.TryParse(input[0].ToString(), out choice[0]); 
+                }
+                if (input.Length == 3){
+                    validInputSubMenu = uint.TryParse(input[2].ToString(), out choice[1]);
+                }
             }
 
-            if (input == null || !validInput || !menuExists){
+            if (input == null || !validInputMainMenu || !validInputSubMenu || !menuExists){
                 this.view.printInvalidInput();
             }
-        } while (input == null || !validInput || !menuExists);
+        } while (input == null || !validInputMainMenu || !validInputSubMenu || !menuExists);
 
         return choice;
     }
