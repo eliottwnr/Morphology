@@ -1,3 +1,5 @@
+#include <stdbool.h>
+
 #include "image_calculations.h"
 
 // Returns 1D coordinate of flattened 2D array
@@ -43,6 +45,47 @@ void averaging(Pixel* source, unsigned int source_width, unsigned int source_hei
             output[current_output_index].red = (unsigned char) current_pixel_red;
             output[current_output_index].green = (unsigned char) current_pixel_green;
             output[current_output_index].blue = (unsigned char) current_pixel_blue;
+        }
+    }
+}
+
+// Image dilation  of source using kernel and placed in output
+void dilating(Pixel* source, unsigned int source_width, unsigned int source_height, Pixel* kernel, unsigned int kernel_width, unsigned int kernel_height, Pixel* output){
+    // output's dimensions (width and height) are the same as source's
+    unsigned int x_source, y_source, x_kernel, y_kernel;
+    
+    unsigned int half_kernel_width = kernel_width / 2;
+    unsigned int half_kernel_height = kernel_height / 2;
+
+    unsigned int current_output_index, current_source_index, current_kernel_index;
+
+    unsigned long kernel_size = kernel_width * kernel_height;
+
+    unsigned int maximum = 0;
+    unsigned int maximum_index = 0; 
+    unsigned int pixel_values_sum;
+
+    for (y_source = half_kernel_height; y_source < (source_height - half_kernel_height); y_source++){
+        for (x_source = half_kernel_width; x_source < (source_width - half_kernel_width); x_source++){
+            maximum = 0;
+            maximum_index = 0;
+
+            for (y_kernel = 0; y_kernel < kernel_height; y_kernel++){
+                for (x_kernel = 0; x_kernel < kernel_width; x_kernel++){
+                    // output and source have the same dimensions
+                    current_source_index = get_index(source_width, source_height, (x_source - half_kernel_width) + x_kernel, (y_source - half_kernel_height) + y_kernel); 
+
+                    pixel_values_sum = source[current_source_index].red + source[current_source_index].green + source[current_source_index].blue;
+                    if (pixel_values_sum > maximum){
+                        maximum = pixel_values_sum;
+                        maximum_index = current_source_index;
+                    }
+                }
+            }
+            current_output_index = get_index(source_width, source_height, x_source, y_source);
+            output[current_output_index].red = source[maximum_index].red;
+            output[current_output_index].green = source[maximum_index].green;
+            output[current_output_index].blue = source[maximum_index].blue;
         }
     }
 }
