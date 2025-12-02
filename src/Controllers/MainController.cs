@@ -20,14 +20,6 @@ public class MainController {
         // default image and kernel
         Image img = new Image(DEFAULT_IMAGE_WIDTH, DEFAULT_IMAGE_HEIGHT);
         this.kernel = new Kernel(DEFAULT_KERNEL_WIDTH, DEFAULT_KERNEL_HEIGHT, img);
-
-        byte[] values = {255, 255, 255};
-        this.kernel.img.setValues(2, 3, values);
-        for (uint i = 0; i < this.kernel.height; i++){
-            for (uint j = 0; j < this.kernel.width; j++){
-                this.kernel.setValues(j, i, values);
-            }
-        }
     }
 
     /// <summary>
@@ -125,7 +117,11 @@ public class MainController {
     public void morphologyMenu(uint userChoice){
         switch (userChoice){
             case 1:
-                this.viewController.displayImage(CalculationsService.average(this.kernel));
+                this.kernel.img = CalculationsService.average(this.kernel);
+                break;
+
+            case 2:
+                this.kernel.img = CalculationsService.dilate(this.kernel);
                 break;
 
             default:
