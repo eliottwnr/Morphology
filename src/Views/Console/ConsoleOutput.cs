@@ -80,6 +80,7 @@ public partial class Console : IViews {
         System.Console.WriteLine("\t2. Display");
         System.Console.WriteLine("3. Apply morphology");
         System.Console.WriteLine("\t1. Averaging");
+        System.Console.WriteLine("\t2. Dilating");
         System.Console.WriteLine("4. Quit");
     }
 
