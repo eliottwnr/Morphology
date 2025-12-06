@@ -126,7 +126,7 @@ public class ViewController {
         bool validInputSubMenu = true;
         uint[] choice = new uint[2];
 
-        string[] validMenu = {"1.1", "1.2", "2.1", "2.2", "3.1", "3.2", "4"};
+        string[] validMenu = {"1.1", "1.2", "2.1", "2.2", "3.1", "3.2", "3.3", "4"};
         bool menuExists = false;
 
         this.view.printMenu();

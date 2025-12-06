@@ -81,6 +81,7 @@ public partial class Console : IViews {
         System.Console.WriteLine("3. Apply morphology");
         System.Console.WriteLine("\t1. Averaging");
         System.Console.WriteLine("\t2. Dilating");
+        System.Console.WriteLine("\t3. Eroding");
         System.Console.WriteLine("4. Quit");
     }
 

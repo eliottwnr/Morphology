@@ -124,6 +124,10 @@ public class MainController {
                 this.kernel.img = CalculationsService.dilate(this.kernel);
                 break;
 
+            case 3:
+                this.kernel.img = CalculationsService.erode(this.kernel);
+                break;
+
             default:
                 break;
         }
