@@ -1,0 +1,49 @@
+namespace Libraries.CSV;
+
+using Models;
+using Files;
+
+public class CSVManagement {
+    /// <summary>
+    /// Imports a CSV Image
+    /// </summary>
+    /// <param name="path">Path of the file</param>
+    /// <param name="width">The width of the array based on file's content</param>
+    /// <param name="height">The height of the array based on file's content</param>
+    /// <exception cref="FormatException">Thrown when given file is empty, or not in the right format</exception>
+    /// <exception cref="ArgumentException">Thrown when file in given path doesn't exists</exception>
+    public static Image.Pixel[] import(string path, out uint width, out uint height){
+        string content = FileManagement.getAllContent(path);
+        string[] lines = content.Split('\n', StringSplitOptions.RemoveEmptyEntries);
+
+        height = (uint) lines.Length;
+        width = (uint) lines[0].Count(f => f == ';') + 1;
+
+        if (height == 0 || width == 0){
+            throw new FormatException();
+        }
+
+        Image.Pixel[] pixels = new Image.Pixel[width * height];
+        Image.Pixel current;
+
+        uint index = 0;
+
+        foreach(string line in lines){
+            string[] pixelsInLine = line.Split(';');
+
+            foreach (string pixel in pixelsInLine){
+                string[] values = pixel.Split(',');
+
+                if (values.Length != 3){
+                    throw new FormatException();
+                }
+
+                current = new Image.Pixel(byte.Parse(values[0]), byte.Parse(values[1]), byte.Parse(values[2]));
+                pixels[index] = current;
+                index++;
+            }
+        }
+
+        return pixels;
+    }
+}
