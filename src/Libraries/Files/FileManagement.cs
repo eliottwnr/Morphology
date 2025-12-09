@@ -6,6 +6,7 @@ internal class FileManagement {
     /// </summary>
     /// <param name="path">File's path where content is located</param>
     /// <returns>All the file's content as a <see langword="string"/></returns>
+    /// <exception cref="ArgumentException">Thrown when file in given path doesn't exists</exception>
     internal static string getAllContent(string path){
         checkPath(path);
 
