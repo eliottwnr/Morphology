@@ -16,6 +16,7 @@ internal class FileManagement {
     /// <summary>
     /// Checks if given path is valid and throw an error
     /// </summary>
+    /// <param name="path">File's path where content is located</param>
     /// <exception cref="ArgumentException">Thrown when file in given path doesn't exists</exception>
     private static void checkPath(string path){
         if (!File.Exists(path)){
