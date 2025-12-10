@@ -36,7 +36,6 @@ public class Image {
         this.height = h;
 
         this.img = new Pixel[this.height * this.width];
-        this.init();
     }
 
     /// <summary>
@@ -57,7 +56,7 @@ public class Image {
 
         for (i = 0; i < this.height; i++){
             for (j = 0; j < this.width; j++){
-                pixelIndex = getIndex(i, j);
+                pixelIndex = getIndex(j, i);
 
                 this.img[pixelIndex].red = 0;
                 this.img[pixelIndex].green = 0;
