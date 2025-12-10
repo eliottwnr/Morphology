@@ -20,7 +20,7 @@ internal class FileManagement {
     /// <exception cref="ArgumentException">Thrown when file in given path doesn't exists</exception>
     private static void checkPath(string path){
         if (!File.Exists(path)){
-            throw new ArgumentException();
+            throw new FileNotFoundException();
         }
     }
 }
