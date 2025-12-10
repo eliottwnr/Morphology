@@ -51,6 +51,13 @@ public class CSVManagement {
         return pixels;
     }
 
+    /// <summary>
+    /// Exports Models.Image.Pixels to a CSV file
+    /// </summary>
+    /// <param name="pixels">Pixel array to export</param>
+    /// <param name="width">Width of the array</param>
+    /// <param name="height">Height of the array</param>
+    /// <param name="path">Path to save the file</param>
     public static void export(Image.Pixel[] pixels, uint width, uint height, string path = "img.csv"){
         string line = "";
         string pixel;
