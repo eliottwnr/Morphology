@@ -23,4 +23,22 @@ internal class FileManagement {
             throw new FileNotFoundException();
         }
     }
+
+    /// <summary>
+    /// Appends line to file if it exists, otherwise creates the file and write <paramref name="line"/> 
+    /// </summary>
+    /// <param name="path">File's path where content is located</param>
+    /// <param name="line">Line to write</param>
+    internal static void writeLine(string path, string line){
+        try {
+            checkPath(path);
+        }
+        catch (FileNotFoundException){
+            File.Create(path).Close();
+        }
+
+        StreamWriter writer = new StreamWriter(new FileStream(path, FileMode.Append, FileAccess.Write));
+        writer.WriteLine(line);
+        writer.Close();
+    }
 }

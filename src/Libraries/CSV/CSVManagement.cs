@@ -50,4 +50,27 @@ public class CSVManagement {
 
         return pixels;
     }
+
+    public static void export(Image.Pixel[] pixels, uint width, uint height, string path = "img.csv"){
+        string line = "";
+        string pixel;
+        Image.Pixel current;
+        uint indexCurrent = 0;
+
+        for (uint i = 0; i < height; i++){
+            for (uint j = 0; j < width; j++){
+                current = pixels[indexCurrent];
+                pixel = $"{current.red},{current.green},{current.blue}";
+                
+                line += pixel;
+                if (j != width - 1){
+                    line += ";";
+                }
+                indexCurrent += 1;
+            }
+            FileManagement.writeLine(path, line);
+            line = "";
+        }
+    }
+
 }
