@@ -41,7 +41,7 @@ public partial class Console : IViews {
     }
 
     public string? quitPreview(){
-        System.Console.Write("press any key to quit preview...");
+        System.Console.Write("press Enter to quit preview...");
         return System.Console.ReadLine();
     }
 }
