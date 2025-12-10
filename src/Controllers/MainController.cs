@@ -11,7 +11,7 @@ public class MainController {
     private const uint DEFAULT_KERNEL_WIDTH = 3;
     private const uint DEFAULT_KERNEL_HEIGHT = 3;
     private const uint DEFAULT_IMAGE_WIDTH = 10;
-    private const uint DEFAULT_IMAGE_HEIGHT = 10;
+    private const uint DEFAULT_IMAGE_HEIGHT = 7;
 
 
     public MainController(ViewController vc){
@@ -20,6 +20,9 @@ public class MainController {
         // default image and kernel
         Image img = new Image(DEFAULT_IMAGE_WIDTH, DEFAULT_IMAGE_HEIGHT);
         this.kernel = new Kernel(DEFAULT_KERNEL_WIDTH, DEFAULT_KERNEL_HEIGHT, img);
+
+        this.kernel.img.init();
+        this.kernel.init();
     }
 
     /// <summary>
