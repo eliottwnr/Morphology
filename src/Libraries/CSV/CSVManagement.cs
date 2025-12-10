@@ -31,6 +31,10 @@ public class CSVManagement {
         foreach(string line in lines){
             string[] pixelsInLine = line.Split(';');
 
+            if (pixelsInLine.Length != width){
+                throw new InvalidDataException();
+            }
+
             foreach (string pixel in pixelsInLine){
                 string[] values = pixel.Split(',');
 
