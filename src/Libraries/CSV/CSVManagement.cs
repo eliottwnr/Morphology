@@ -11,7 +11,8 @@ public class CSVManagement {
     /// <param name="width">The width of the array based on file's content</param>
     /// <param name="height">The height of the array based on file's content</param>
     /// <exception cref="FormatException">Thrown when given file is empty, or not in the right format</exception>
-    /// <exception cref="ArgumentException">Thrown when file in given path doesn't exists</exception>
+    /// <exception cref="InvalidDataException">Thrown when given file haven't a constant line size<exception>
+    /// <exception cref="FileNotFoundException">Thrown when file in given path doesn't exists</exception>
     public static Image.Pixel[] import(string path, out uint width, out uint height){
         string content = FileManagement.getAllContent(path);
         string[] lines = content.Split('\n', StringSplitOptions.RemoveEmptyEntries);
